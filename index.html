@@ -31,7 +31,7 @@
   header.top nav{margin-left:auto;display:flex;gap:20px;font-size:13.5px}
   header.top nav a{color:var(--body)}
 
-  .hero{padding:58px 0 10px}
+  .hero{padding:58px 28px 10px}
   .hero h1{font-size:clamp(30px,4vw,44px);font-weight:700}
   .hero .sub{margin:14px 0 0;font-size:16.5px;max-width:36em;color:var(--body)}
   .meta{margin:18px 0 0;font-size:13px;color:var(--muted);display:flex;gap:18px;flex-wrap:wrap}
@@ -42,7 +42,7 @@
   .stat b small{font-size:13px;font-weight:600;color:var(--muted);margin-left:3px}
   .stat span{font-size:12.5px;color:var(--muted);display:block;margin-top:6px}
 
-  section{padding:56px 0}
+  section{padding:56px 0;scroll-margin-top:78px}
 section:first-of-type{padding-top:46px}
   section + section{border-top:1px solid var(--line)}
   .sec-head{max-width:640px;margin-bottom:28px}
@@ -67,13 +67,18 @@ section:first-of-type{padding-top:46px}
     padding:14px 18px;border-radius:0 8px 8px 0;font-size:14.5px;color:#6a3a2c}
   .note.green{border-color:var(--green);background:var(--green-soft);color:#28544a}
 
-  .scatter{position:relative;width:100%;max-width:860px;height:430px;margin:6px auto 0;
+  .axnote{font-size:12.5px;color:var(--muted);margin:0 0 10px}
+  .axnote span{margin-left:12px}
+  .scatter-wrap{overflow-x:auto;padding-bottom:4px}
+  .scatter{position:relative;width:100%;min-width:560px;max-width:860px;height:430px;margin:6px auto 0;
     background:var(--paper);border:1px solid var(--line);border-radius:10px}
   .grid-x,.grid-y{position:absolute;background:#f1ece3}
   .gl{position:absolute;background:#f1ece3}
-  .gl.v{top:16px;bottom:26px;width:1px}
-  .gl.h{left:44px;right:12px;height:1px}
-  .tick{position:absolute;font-size:11px;color:var(--muted);transform:translateX(-50%)}
+  .gl.v{top:7%;bottom:15%;width:1px}
+  .gl.h{left:7.4%;right:9.1%;height:1px}
+  .tick{position:absolute;font-size:11px;color:var(--muted);white-space:nowrap}
+  .tick.v{transform:translateX(-50%);top:calc(85% + 8px)}
+  .tick.h{transform:translateY(-9px);left:9px}
   .dot{position:absolute;width:10px;height:10px;border-radius:50%;background:var(--accent);
     transform:translate(-50%,-50%);box-shadow:0 0 0 3px rgba(179,64,31,.12)}
   .dot b{position:absolute;left:14px;top:-9px;font-size:11.5px;font-weight:500;color:var(--body);
@@ -112,7 +117,7 @@ section:first-of-type{padding-top:46px}
     header.top nav{display:none}
     ul.bars li{grid-template-columns:74px 1fr auto;gap:10px}
     .val em{display:none}
-    .scatter{height:300px}
+    .scatter{height:360px}
   }
 </style>
 </head>
@@ -281,27 +286,28 @@ section:first-of-type{padding-top:46px}
       <h2>人口与 GDP 并不是一条直线</h2>
       <p>横轴人口、纵轴 GDP。右上角是人口与经济体量都大的省份，左上角则是人口不多但产出集中的地方。</p>
     </div>
-    <div class="scatter">
-      <span class="axis" style="left:8px;top:10px">GDP 亿元</span>
-      <span class="axis" style="right:14px;bottom:8px">人口 万人</span>
-      <i class="gl v" style="left:64.0px"></i><span class="tick" style="left:64.0px;bottom:38px">0</span>
-      <i class="gl v" style="left:276.7px"></i><span class="tick" style="left:276.7px;bottom:38px">4,000</span>
-      <i class="gl v" style="left:489.5px"></i><span class="tick" style="left:489.5px;bottom:38px">8,000</span>
-      <i class="gl v" style="left:702.2px"></i><span class="tick" style="left:702.2px;bottom:38px">12,000</span>
-      <i class="gl h" style="top:366.0px"></i><span class="tick" style="top:358.0px;left:8px">0</span>
-      <i class="gl h" style="top:246.0px"></i><span class="tick" style="top:238.0px;left:8px">50,000</span>
-      <i class="gl h" style="top:126.0px"></i><span class="tick" style="top:118.0px;left:8px">100,000</span>
-      <i class="gl h" style="top:30.0px"></i><span class="tick" style="top:22.0px;left:8px">140,000</span>
-      <div class="dot" style="left:739.5px;top:42.0px"><b style="left:-12px;top:-18px">广东</b></div>
-      <div class="dot" style="left:516.1px;top:54.0px"><b style="left:10px;top:-18px">江苏</b></div>
-      <div class="dot" style="left:372.5px;top:222.0px"><b style="left:-14px;top:-18px">湖北</b></div>
-      <div class="dot" style="left:505.4px;top:210.0px"><b style="left:12px;top:2px">四川</b></div>
-      <div class="dot" style="left:415.0px;top:150.0px"><b style="left:-16px;top:-18px">浙江</b></div>
-      <div class="dot" style="left:585.2px;top:224.4px"><b style="left:12px;top:2px">河南</b></div>
-      <div class="dot" style="left:601.2px;top:138.0px"><b style="left:12px;top:2px">山东</b></div>
-      <div class="dot est-dot" style="left:415.0px;top:210.0px"><b style="left:-26px;top:12px">湖南</b></div>
-      <div class="dot" style="left:388.4px;top:253.2px"><b style="left:12px;top:2px">安徽</b></div>
-      <div class="dot" style="left:287.4px;top:234.0px"><b style="left:12px;top:2px">福建</b></div>
+    <p class="axnote">纵轴 GDP（亿元）　横轴 人口（万人）　<span>浅绿色点为中位数填补值</span></p>
+    <div class="scatter-wrap">
+      <div class="scatter">
+      <i class="gl v" style="left:7.40%"></i><span class="tick v" style="left:7.40%">0</span>
+      <i class="gl v" style="left:32.14%"></i><span class="tick v" style="left:32.14%">4,000</span>
+      <i class="gl v" style="left:56.88%"></i><span class="tick v" style="left:56.88%">8,000</span>
+      <i class="gl v" style="left:81.62%"></i><span class="tick v" style="left:81.62%">12,000</span>
+      <i class="gl h" style="top:85.00%"></i><span class="tick h" style="top:85.00%">0</span>
+      <i class="gl h" style="top:57.14%"></i><span class="tick h" style="top:57.14%">50,000</span>
+      <i class="gl h" style="top:29.29%"></i><span class="tick h" style="top:29.29%">100,000</span>
+      <i class="gl h" style="top:7.00%"></i><span class="tick h" style="top:7.00%">140,000</span>
+      <div class="dot" style="left:85.95%;top:9.79%"><b style="left:-14px;top:-20px">广东</b></div>
+      <div class="dot" style="left:59.97%;top:12.57%"><b style="left:12px;top:-20px">江苏</b></div>
+      <div class="dot" style="left:43.27%;top:51.57%"><b style="left:-38px;top:-16px">湖北</b></div>
+      <div class="dot" style="left:58.74%;top:48.79%"><b style="left:-22px;top:-18px">四川</b></div>
+      <div class="dot" style="left:48.22%;top:34.86%"><b style="left:-16px;top:-20px">浙江</b></div>
+      <div class="dot" style="left:68.01%;top:52.13%"><b style="left:13px;top:4px">河南</b></div>
+      <div class="dot" style="left:69.87%;top:32.07%"><b style="left:13px;top:2px">山东</b></div>
+      <div class="dot est-dot" style="left:48.22%;top:48.79%"><b style="left:-34px;top:14px">湖南</b></div>
+      <div class="dot" style="left:45.13%;top:58.81%"><b style="left:13px;top:2px">安徽</b></div>
+      <div class="dot" style="left:33.38%;top:54.36%"><b style="left:13px;top:2px">福建</b></div>
+      </div>
     </div>
     <div class="note green">最值得注意的一个点：福建 人口只有 4,200 万，GDP 5.5 万亿，人均 13.10 万元居首——它总量排第 9，人均却排第 3。</div>
   </div>
